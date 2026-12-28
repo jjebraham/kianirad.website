@@ -18,7 +18,7 @@ var KR = (function () {
 
     // Leave blank ("") and the contact form opens a pre-filled email instead.
     // Put a URL here (your own FastAPI endpoint, Formspree, Web3Forms...) to POST instead.
-    formEndpoint: "",
+    formEndpoint: "/api/contact",
 
     // TODO: paste the analytics script URL here once a provider is chosen
     // (Cloudflare Web Analytics beacon, Plausible, GoatCounter...).

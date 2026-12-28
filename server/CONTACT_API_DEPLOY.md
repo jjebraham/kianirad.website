@@ -78,7 +78,8 @@ location = /api/contact {
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;
-    proxy_set_header CF-Connecting-IP $http_cf_connecting_ip;
+    proxy_set_header CF-Connecting-IP $remote_addr;   # not behind Cloudflare: never trust the visitor's own header
+    client_max_body_size 64k;
 }
 ```
 
@@ -88,7 +89,7 @@ Then:
 sudo nginx -t && sudo systemctl reload nginx
 ```
 
-Keep the origin protected so arbitrary direct traffic cannot spoof Cloudflare's visitor-IP header.
+If the site moves behind Cloudflare, restore the real visitor address in Nginx (`real_ip_header`) first.
 
 ## 5. Test before activating the form
 

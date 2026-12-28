@@ -95,18 +95,20 @@ async def enforce_rate_limit(ip: str) -> None:
 
 
 
-def telegram_text(data: ContactSubmission, ip: str) -> str:
+def telegram_texts(data: ContactSubmission) -> list[str]:
     # Plain text on purpose: user input is never interpreted as Telegram HTML/Markdown.
-    return (
+    # The IP address is left out: the privacy page says no address history is kept.
+    text = (
         "New kianirad.website enquiry\n\n"
         f"Name: {data.name}\n"
         f"Contact: {data.contact}\n"
         f"Need: {data.need}\n"
         f"Language: {data.lang}\n"
-        f"Page: {data.page or '-'}\n"
-        f"IP: {ip}\n\n"
+        f"Page: {data.page or '-'}\n\n"
         f"{data.message}"
     )
+    # Telegram refuses more than 4096 UTF-16 units; an emoji counts as two.
+    return [text[i:i + 2000] for i in range(0, len(text), 2000)]
 
 
 @app.get("/health")
@@ -130,12 +132,13 @@ async def submit_contact(data: ContactSubmission, request: Request) -> dict[str,
         )
 
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-    payload = {"chat_id": CHAT_ID, "text": telegram_text(data, ip)}
 
     try:
         async with httpx.AsyncClient(timeout=8.0) as client:
-            response = await client.post(url, json=payload)
-            response.raise_for_status()
+            for text in telegram_texts(data):
+                payload = {"chat_id": CHAT_ID, "text": text, "link_preview_options": {"is_disabled": True}}
+                response = await client.post(url, json=payload)
+                response.raise_for_status()
     except httpx.HTTPError as exc:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,

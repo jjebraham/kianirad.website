@@ -41,7 +41,7 @@ Current contact configuration in `assets/site.js`:
 - Telegram: `@amirkiaaani`
 - GitHub: `jjebraham`
 
-The contact form falls back to a pre-filled email while `formEndpoint` is blank. The optional Telegram-forwarding FastAPI service is documented under `server/`. Never put its bot token or chat ID in Git.
+The contact form posts to `/api/contact` (systemd service `kianirad-contact`), which forwards it to Telegram; see `server/`. With `formEndpoint` blank it falls back to a pre-filled email. Never put its bot token or chat ID in Git.
 
 ## Static generation
 
