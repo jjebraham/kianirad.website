@@ -81,6 +81,7 @@ SITE = "https://www.kianirad.website"
 PAGES = [
     "index.html",
     "projects.html",
+    "autopub.html",
     "consultancy.html",
     "about.html",
     "contact.html",
@@ -113,6 +114,16 @@ META = {
             "description": "طراحی و توسعه‌ی بک‌اند پایتون، ربات تلگرام و اتوماسیون هوش مصنوعی برای کسب‌وکارها؛ بیش از ۱۴ سیستم فعال، به فارسی، ترکی و انگلیسی.",
             "og_title": "هادی کیانی‌راد — بک‌اند، ربات تلگرام و اتوماسیون | استانبول",
             "og_description": "بک‌اند، ربات تلگرام و اتوماسیون برای کسب‌وکارهایی که می‌خواهند سیستم‌هایشان شبانه‌روز کار کند.",
+        },
+    },
+    "autopub.html": {
+        "tr": {
+            "title": "AutoPub örnek çalışması | Hadi Kianirad",
+            "description": "AutoPub, Telegram'dan gönderilen bir konuyu seslendirmeli kısa videoya çevirir, onay bekler ve dört platformda yayınlar.",
+        },
+        "fa": {
+            "title": "بررسی پروژه‌ی AutoPub | هادی کیانی‌راد",
+            "description": "AutoPub موضوعی را که در تلگرام می‌فرستید به ویدیوی کوتاه با روایت تبدیل می‌کند، منتظر تأیید می‌ماند و در چهار شبکه منتشر می‌کند.",
         },
     },
     "projects.html": {
