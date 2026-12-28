@@ -275,6 +275,8 @@ html[lang="fa"] .mark{
 .case h3{font-size:1.1rem;font-weight:700;margin:0;}
 .case p{margin:0;color:var(--muted);font-size:.96rem;}
 .case .tag{font-size:.78rem;color:var(--coral);}
+.case .tags{display:flex;flex-wrap:wrap;gap:6px;}
+.case .tag.st{color:var(--accent);background:color-mix(in srgb,var(--accent) 11%,transparent);}
 .case .visit{
   margin-block-start:auto;font-size:.9rem;color:var(--accent);text-decoration:none;
   border-block-end:1px solid var(--accent);align-self:flex-start;padding-block-end:2px;
