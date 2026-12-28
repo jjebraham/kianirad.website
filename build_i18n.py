@@ -82,6 +82,7 @@ PAGES = [
     "index.html",
     "projects.html",
     "autopub.html",
+    "support-bot.html",
     "consultancy.html",
     "about.html",
     "contact.html",
@@ -114,6 +115,16 @@ META = {
             "description": "طراحی و توسعه‌ی بک‌اند پایتون، ربات تلگرام و اتوماسیون هوش مصنوعی برای کسب‌وکارها؛ بیش از ۱۴ سیستم فعال، به فارسی، ترکی و انگلیسی.",
             "og_title": "هادی کیانی‌راد — بک‌اند، ربات تلگرام و اتوماسیون | استانبول",
             "og_description": "بک‌اند، ربات تلگرام و اتوماسیون برای کسب‌وکارهایی که می‌خواهند سیستم‌هایشان شبانه‌روز کار کند.",
+        },
+    },
+    "support-bot.html": {
+        "tr": {
+            "title": "Yapay zekâ destek botu örnek çalışması | Hadi Kianirad",
+            "description": "Şirketin kendi yardım yazılarından cevap veren ve emin olmadığı soruları bir insana aktaran Telegram destek botu; test sonuçları ve sınırlarıyla.",
+        },
+        "fa": {
+            "title": "بررسی ربات پشتیبانی هوشمند | هادی کیانی‌راد",
+            "description": "ربات پشتیبانی تلگرام که از مطالب راهنمای خود شرکت جواب می‌دهد و سؤال‌های نامطمئن را به یک نفر می‌سپارد؛ همراه با نتیجه‌ی تست‌ها و محدودیت‌ها.",
         },
     },
     "autopub.html": {

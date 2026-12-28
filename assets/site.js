@@ -101,7 +101,7 @@ var KR = (function () {
 
   /* ---------- 3. Machinery ---------- */
   var LANGS = ["en", "tr", "fa"];
-  var CORE_PAGES = ["/", "/index.html", "/projects.html", "/autopub.html", "/consultancy.html", "/about.html", "/contact.html", "/privacy.html", "/status.html"];
+  var CORE_PAGES = ["/", "/index.html", "/projects.html", "/autopub.html", "/support-bot.html", "/consultancy.html", "/about.html", "/contact.html", "/privacy.html", "/status.html"];
   var dict = {};
   var lang = "en";
   var listeners = [];
