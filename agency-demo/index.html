@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Student agency office demo</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#16213f;--soft:#56607a;--line:#dde1ea;--main:#23398a;--main2:#192a6b;--tint:#edf0fb;--sun:#ffc23d;--sunbg:#fff3d3;--sunink:#6d4a00;--ok:#1b6b45;--okbg:#e2f4ea;--bad:#a82a3c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html[dir=rtl] body{font-family:Vazirmatn,"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.75}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid #7f95ef;outline-offset:2px}main:focus{outline:0}
+.note{background:var(--sunbg);color:var(--sunink);font-size:.875rem;padding:7px 24px;display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center}
+.note span{flex:1 1 280px}.note a{color:inherit}.langs{display:flex;gap:4px}.langs button{border:1px solid transparent;background:none;border-radius:6px;padding:3px 10px;color:inherit}.langs [aria-pressed=true]{border-color:currentColor;font-weight:650}
+header{background:var(--main);color:#fff;padding:14px 24px 0}
+.bar{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;max-width:1180px;margin:auto}
+.brand{display:flex;gap:10px;align-items:center;font-weight:750;font-size:1.15rem;margin-inline-end:auto}.brand svg{width:30px;height:30px;flex:none}
+.top{border-radius:8px;padding:9px 15px;font-weight:650;border:1px solid #93a3e0;background:none;color:#fff}.top:hover{background:var(--main2)}.top.sun{background:var(--sun);border-color:var(--sun);color:#2b1e00}.top.sun:hover{background:#ffd069}
+nav{display:flex;gap:4px;max-width:1180px;margin:12px auto 0;overflow-x:auto}
+nav button{flex:none;border:0;background:none;color:#d5dcfa;padding:10px 14px 12px;font-weight:600;border-radius:8px 8px 0 0}nav button:focus-visible{outline-offset:-3px}nav [aria-current]{background:#fff;color:var(--ink)}
+nav i{font-style:normal;background:var(--sun);color:#2b1e00;border-radius:9px;padding:0 7px;font-size:.8rem;margin-inline-start:7px}
+main{max-width:1180px;margin:auto;padding:28px 24px 72px}
+h1{font-size:1.75rem;line-height:1.25;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 6px}h3{font-size:1rem;margin:0}p{margin:0}
+.sub{color:var(--soft);margin-bottom:22px;max-width:70ch}.small{font-size:.875rem;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:36px;align-items:start}
+section{margin-bottom:32px}
+.row{display:flex;gap:14px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.row>div{flex:1}.row .btn{flex:none}
+.link{border:0;background:none;padding:0;font-weight:650;text-align:start;color:var(--main);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.btn{border:1px solid #b6bed3;background:#fff;border-radius:8px;padding:9px 15px;font-weight:600}.btn:hover:not(:disabled){background:var(--tint)}.btn.main{background:var(--main);border-color:var(--main);color:#fff}.btn.main:hover{background:var(--main2)}.btn.no{color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{display:inline-block;border-radius:6px;padding:1px 9px;font-size:.8125rem;font-weight:650;background:var(--tint);color:var(--main2);white-space:nowrap}.tag.sun{background:var(--sunbg);color:var(--sunink)}.tag.ok{background:var(--okbg);color:var(--ok)}.tag.off{background:#eceef2;color:var(--soft)}
+.item{border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}.head{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:baseline}.head .small{margin-inline-start:auto}
+.say{border-radius:12px;padding:11px 15px;margin-top:10px;max-width:92%;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef0f4;border-end-start-radius:3px}.say.me{margin-inline-start:auto;background:var(--tint);border-end-start-radius:12px;border-end-end-radius:3px}.say.wait{background:#fff;border:1.5px dashed #8b9bd8}
+.say small{display:block;color:var(--soft);font-size:.8125rem}
+.why{margin-top:12px;font-size:.9rem;color:var(--soft)}
+.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:26px}.stages button{border:0;background:var(--tint);padding:14px 16px;text-align:start}.stages button:first-child{border-start-start-radius:12px;border-end-start-radius:12px}.stages button:last-child{border-start-end-radius:12px;border-end-end-radius:12px}.stages b{display:block;font-size:1.8rem;line-height:1.2}.stages button:hover,.stages [aria-pressed=true]{background:#d9e0f8}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}.tools input{flex:1 1 220px}.tools select{width:auto}
+input,select,textarea{width:100%;border:1px solid #98a2bb;border-radius:8px;padding:9px 11px;background:#fff;font-size:16px}textarea{min-height:150px;resize:vertical;margin-top:12px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:14px}label>*{margin-top:4px;font-weight:400}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+label.chk{display:flex;gap:9px;align-items:center;font-weight:400;font-size:1rem;margin:0;padding:6px 0}.chk input{width:20px;height:20px;margin:0;accent-color:var(--main)}
+table{width:100%;border-collapse:collapse}th{text-align:start;font-size:.8125rem;color:var(--soft);font-weight:600}th,td{padding-block:11px;padding-inline:0 14px;border-bottom:1px solid var(--line);vertical-align:top}
+dialog{border:0;border-radius:14px;padding:24px;width:min(720px,calc(100vw - 24px));max-height:calc(100dvh - 24px);color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(15,23,55,.55)}
+.close{float:inline-end;margin-inline-start:12px}dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:5px 14px;margin:14px 0}dt{color:var(--soft)}dd{margin:0}
+.block{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.meter{height:12px;border-radius:6px;background:var(--tint);overflow:hidden}.meter i{display:block;height:100%;background:var(--main);border-radius:6px}.meter.sun i{background:var(--sun)}
+.bars{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.5em;gap:12px 14px;align-items:center;margin-top:12px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}.pic{aspect-ratio:1;border-radius:12px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;font-weight:750;font-size:1.6rem;line-height:1.2;background:var(--c);color:var(--k);margin-bottom:12px}.pic small{font-size:.9rem;font-weight:600}
+#toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:min(560px,calc(100vw - 32px));background:var(--ink);color:#fff;border-radius:10px;padding:12px 18px;z-index:9}#toast:empty{display:none}
+bdi{white-space:nowrap}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(max-width:620px){header,main,.note{padding-inline:16px}main{padding-top:22px}h1{font-size:1.45rem}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages button{border-radius:10px!important;padding:10px 14px}.stages button:last-child{grid-column:span 2}.top{flex:1 1 40%}.brand{flex:1 1 100%}
+ thead{display:none}tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid var(--line)}td{border:0;padding:0}td.x{grid-column:1/-1;color:var(--soft);font-size:.9rem}.pair{grid-template-columns:minmax(0,1fr)}.acts .btn{flex:1 1 44%}dialog{padding:18px}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="note"><span id="note"></span><div class="langs" role="group" aria-label="Language"><button data-a="lang:0" lang="en">English</button><button data-a="lang:1" lang="tr">Türkçe</button><button data-a="lang:2" lang="fa">فارسی</button></div></div>
+<header><div class="bar" id="bar"></div><nav id="nav"></nav></header>
+<main id="main" tabindex="-1"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=i=>document.getElementById(i),LANG=['en','tr','fa'],LOC=['en-GB','tr-TR','fa-IR'];
+let L=Math.max(0,LANG.indexOf(new URLSearchParams(location.search).get('lang')));
+const T={
+title:['Student agency office demo','Öğrenci danışmanlığı ofis demosu','دموی دفتر مؤسسهٔ پذیرش دانشجو'],
+note:['Demo. The agency, people and prices are invented. Nothing is saved or sent.','Demo. Ajans, kişiler ve fiyatlar hayalidir. Hiçbir şey kaydedilmez veya gönderilmez.','دمو. مؤسسه، افراد و قیمت‌ها ساختگی هستند. چیزی ذخیره یا ارسال نمی‌شود.'],
+by:['Built by Hadi Kianirad','Hazırlayan: Hadi Kianirad','ساختهٔ هادی کیانی‌راد'],
+brand:['Paper Sail Study','Kâğıt Yelken Eğitim','بادبان کاغذی'],
+ask:['Write as a student','Öğrenci olarak yaz','به‌جای دانشجو بنویسید'],next:['Next day','Sonraki gün','روز بعد'],
+today:['Today','Bugün','امروز'],approve:['Approvals','Onaylar','تأییدها'],students:['Students','Öğrenciler','دانشجویان'],posts:['Posts','Paylaşımlar','پست‌ها'],results:['Results','Sonuçlar','نتایج'],
+hToday:['What needs you today','Bugün sizi bekleyenler','کارهایی که امروز منتظر شماست'],
+sToday:['The assistant reads new enquiries, prepares answers and remembers follow-ups. You decide what is sent.','Asistan yeni talepleri okur, yanıtları hazırlar ve takipleri hatırlar. Neyin gönderileceğine siz karar verirsiniz.','دستیار درخواست‌های تازه را می‌خواند، پاسخ آماده می‌کند و پیگیری‌ها را به یاد می‌آورد. تصمیم ارسال با شماست.'],
+nothing:['Nothing waits for you. Press “Next day” to see what comes in.','Sizi bekleyen bir şey yok. Yeni gelenleri görmek için “Sonraki gün” düğmesine basın.','کاری منتظر شما نیست. برای دیدن موارد تازه «روز بعد» را بزنید.'],
+happened:['What the assistant did','Asistanın yaptıkları','کارهای دستیار'],
+review:['Review','İncele','بررسی'],open:['Open','Aç','باز کردن'],write:['Write the answer','Yanıtı yaz','نوشتن پاسخ'],
+rAnswer:['An answer is ready','Yanıt hazır','پاسخ آماده است'],rFollow:['A follow-up is ready','Takip mesajı hazır','پیام پیگیری آماده است'],rHuman:['This question needs you','Bu soru size kaldı','این پرسش به شما نیاز دارد'],rQuiet:['No reply to two follow-ups','İki takip mesajına yanıt yok','به دو پیگیری پاسخ نداده'],rReady:['Documents complete: ready to apply','Belgeler tamam: başvuruya hazır','مدارک کامل است: آمادهٔ درخواست'],rPost:['A post waits for approval','Bir paylaşım onay bekliyor','یک پست منتظر تأیید است'],
+new:['New','Yeni','تازه'],talk:['In conversation','Görüşülüyor','در حال گفتگو'],docs:['Collecting documents','Belgeler toplanıyor','جمع‌آوری مدارک'],applied:['Applied','Başvuruldu','درخواست ارسال شد'],done:['Accepted','Kabul aldı','پذیرفته شد'],lost:['Closed','Kapandı','بسته شد'],
+sApprove:['Read each message, change it if you like, then approve it.','Her mesajı okuyun, isterseniz değiştirin, sonra onaylayın.','هر پیام را بخوانید، اگر خواستید تغییر دهید و سپس تأیید کنید.'],
+send:['Approve','Onayla','تأیید'],edit:['Edit','Düzenle','ویرایش'],shorter:['Shorter','Daha kısa','کوتاه‌تر'],warmer:['More friendly','Daha samimi','صمیمی‌تر'],reject:['Reject','Reddet','رد کردن'],save:['Save','Kaydet','ذخیره'],cancel:['Cancel','Vazgeç','انصراف'],close:['Close','Kapat','بستن'],
+kAnswer:['Answer','Yanıt','پاسخ'],kFollow:['Follow-up','Takip','پیگیری'],
+whyFacts:['Written only from the agency’s own price and document list.','Yalnızca ajansın kendi fiyat ve belge listesinden yazıldı.','فقط بر پایهٔ فهرست قیمت و مدارک خود مؤسسه نوشته شده است.'],
+whyFollow:['They have not answered since the last message.','Son mesajdan beri yanıt vermedi.','از آخرین پیام تا حالا پاسخ نداده است.'],
+whyHuman:['The agency’s information says nothing about this, so the assistant did not guess.','Ajansın bilgilerinde bu konu yok; asistan tahminde bulunmadı.','در اطلاعات مؤسسه چیزی در این باره نیست؛ دستیار حدس نزد.'],
+sStudents:['Every enquiry in one list, with the next step.','Tüm talepler tek listede, sıradaki adımla birlikte.','همهٔ درخواست‌ها در یک فهرست، همراه با گام بعدی.'],
+find:['Search name, country or programme','Ad, ülke veya bölüm ara','جستجوی نام، کشور یا رشته'],all:['All stages','Tüm aşamalar','همهٔ مراحل'],none:['No student matches.','Eşleşen öğrenci yok.','دانشجویی پیدا نشد.'],
+name:['Name','Ad','نام'],prog:['Programme','Bölüm','رشته'],stage:['Stage','Aşama','مرحله'],fit:['Fit','Uygunluk','تناسب'],nextStep:['Next step','Sıradaki adım','گام بعدی'],from:['From','Nereden','از کجا'],budget:['Budget a year','Yıllık bütçe','بودجهٔ سالانه'],fee:['Fee a year','Yıllık ücret','شهریهٔ سالانه'],level:['Language level','Dil seviyesi','سطح زبان'],start:['Wants to start','Başlamak istediği dönem','زمان شروع'],source:['Came from','Geldiği yer','منبع'],
+lv:[['None yet','B1','B2 or higher'],['Henüz yok','B1','B2 veya üstü'],['هنوز ندارد','B1','B2 یا بالاتر']],when:[['This intake','Next year'],['Bu dönem','Gelecek yıl'],['همین ورودی','سال آینده']],
+why:['Why this score','Puanın nedeni','دلیل این امتیاز'],
+y1:['budget covers the fee','bütçe ücrete yetiyor','بودجه به شهریه می‌رسد'],n1:['budget is below the fee','bütçe ücretin altında','بودجه کمتر از شهریه است'],y2:['wants this intake','bu dönem başlamak istiyor','همین ورودی را می‌خواهد'],n2:['starts next year','gelecek yıl başlayacak','سال آینده شروع می‌کند'],y3:['has a language certificate level','dil seviyesi var','سطح زبان دارد'],n3:['needs a language course','dil kursu gerekiyor','به دورهٔ زبان نیاز دارد'],
+docT:['Documents','Belgeler','مدارک'],talkT:['Conversation','Görüşme','گفتگو'],
+apply:['Record the application','Başvuruyu kaydet','ثبت درخواست'],applyNo:['You can record the application when all documents are in.','Tüm belgeler gelince başvuruyu kaydedebilirsiniz.','وقتی همهٔ مدارک برسد می‌توانید درخواست را ثبت کنید.'],offer:['Offer received','Kabul geldi','پذیرش رسید'],stop:['Asked us to stop','Yazmamamızı istedi','خواست پیام ندهیم'],shut:['Close this enquiry','Talebi kapat','بستن درخواست'],
+drafted:['Not sent. Waits for your approval.','Gönderilmedi. Onayınızı bekliyor.','ارسال نشده. منتظر تأیید شماست.'],yours:['Your answer','Yanıtınız','پاسخ شما'],sendMine:['Send my answer','Yanıtımı gönder','ارسال پاسخ من'],
+nAnswer:['Approve the answer','Yanıtı onayla','تأیید پاسخ'],nHuman:['Write the answer','Yanıtı yaz','نوشتن پاسخ'],nFollow:['Follow up on {d}','{d} günü takip','پیگیری در {d}'],nDocs:['Missing: {d}','Eksik: {d}','ناقص: {d}'],nWait:['Wait for the university','Üniversiteden yanıt bekleniyor','در انتظار دانشگاه'],nDone:['Finished','Tamamlandı','تمام شد'],nQuiet:['Close it or call them','Kapatın veya arayın','ببندید یا تماس بگیرید'],nApply:['Record the application','Başvuruyu kaydet','ثبت درخواست'],
+sPosts:['Approved posts go out on their day. Nothing is published without you.','Onaylanan paylaşımlar gününde yayınlanır. Siz onaylamadan hiçbir şey yayınlanmaz.','پست‌های تأییدشده در روز خود منتشر می‌شوند. بدون شما چیزی منتشر نمی‌شود.'],
+pWait:['Waits for you','Sizi bekliyor','منتظر شما'],pOk:['Goes out on {d}','{d} yayınlanacak','انتشار در {d}'],pOut:['Published','Yayınlandı','منتشر شد'],pNo:['Not used','Kullanılmayacak','استفاده نمی‌شود'],back:['Take back','Geri al','پس گرفتن'],skip:['Skip','Geç','رد شدن'],
+sResults:['Counted live from this demo’s invented students.','Bu demodaki hayali öğrencilerden canlı olarak sayılır.','به‌صورت زنده از دانشجویان ساختگی همین دمو شمرده می‌شود.'],
+funnel:['How far students get','Öğrenciler hangi aşamaya geliyor','دانشجویان تا کجا پیش می‌روند'],srcT:['Where they come from','Nereden geliyorlar','از کجا می‌آیند'],
+r1:['Enquiries','Talepler','درخواست‌ها'],r2:['Answered','Yanıtlanan','پاسخ داده شد'],r3:['Sent documents','Belge gönderen','مدارک فرستاد'],r4:['Applied','Başvurulan','درخواست ثبت شد'],r5:['Accepted','Kabul alan','پذیرفته شد'],
+waitT:['Waiting for a first answer','İlk yanıtı bekleyen','در انتظار نخستین پاسخ'],sentT:['Messages you approved here','Burada onayladığınız mesajlar','پیام‌هایی که اینجا تأیید کردید'],
+aT:['Send a question as a student','Öğrenci olarak soru gönderin','به‌جای دانشجو پرسشی بفرستید'],aS:['See how the office answers. Try the scholarship question too. This demo answers from prepared texts; a real office would use AI with your own information.','Ofisin nasıl yanıtladığını görün. Burs sorusunu da deneyin. Bu demo hazır metinlerle yanıt verir; gerçek ofiste yapay zekâ sizin bilgilerinizi kullanır.','ببینید دفتر چگونه پاسخ می‌دهد. پرسش بورسیه را هم امتحان کنید. این دمو با متن‌های آماده پاسخ می‌دهد؛ در دفتر واقعی هوش مصنوعی از اطلاعات خود شما استفاده می‌کند.'],quest:['Question','Soru','پرسش'],go:['Send the question','Soruyu gönder','ارسال پرسش'],need:['Please enter a name and a budget.','Lütfen ad ve bütçe girin.','لطفاً نام و بودجه را وارد کنید.'],you:['You','Siz','شما'],
+tSent:['Approved. In a real office this message leaves now.','Onaylandı. Gerçek bir ofiste bu mesaj şimdi gönderilir.','تأیید شد. در دفتر واقعی این پیام همین حالا ارسال می‌شود.'],tNo:['Rejected. Nothing was sent.','Reddedildi. Hiçbir şey gönderilmedi.','رد شد. چیزی ارسال نشد.'],tNew:['Your question arrived. This is what the agency sees.','Sorunuz ulaştı. Ajansın gördüğü ekran bu.','پرسش شما رسید. مؤسسه این را می‌بیند.'],tDay:['A new day: {d}. {n} new for you.','Yeni gün: {d}. Sizin için {n} yeni iş var.','روز تازه: {d}. {n} کار تازه برای شما.'],
+lIn:['{n} wrote. An answer was prepared.','{n} yazdı. Yanıt hazırlandı.','{n} پیام داد. پاسخ آماده شد.'],lHum:['{n} asked something new. It was passed to you.','{n} yeni bir şey sordu. Size iletildi.','{n} پرسش تازه‌ای داشت. به شما سپرده شد.'],lFol:['{n} went quiet. A follow-up was prepared.','{n} sessiz kaldı. Takip mesajı hazırlandı.','{n} پاسخ نداد. پیام پیگیری آماده شد.'],lDoc:['{n} sent a document: {d}.','{n} bir belge gönderdi: {d}.','{n} مدرکی فرستاد: {d}.'],lPost:['A post was published: {n}','Bir paylaşım yayınlandı: {n}','یک پست منتشر شد: {n}'],lSent:['You approved a message to {n}.','{n} için bir mesajı onayladınız.','پیام به {n} را تأیید کردید.']};
+const DOC=[['Passport','Pasaport','گذرنامه'],['Diploma','Diploma','دیپلم'],['Transcript','Transkript','ریز نمرات'],['Photo','Fotoğraf','عکس'],['Language certificate','Dil belgesi','مدرک زبان']];
+const SRC=['Instagram','WhatsApp','Telegram',['Website','Web sitesi','وب‌سایت']];
+const P={cs:{f:4200,n:['Computer Engineering','Bilgisayar Mühendisliği','مهندسی کامپیوتر']},den:{f:14500,n:['Dentistry','Diş Hekimliği','دندان‌پزشکی']},bus:{f:3100,n:['Business Administration','İşletme','مدیریت بازرگانی']},arc:{f:3800,n:['Architecture','Mimarlık','معماری']},tur:{f:900,n:['Turkish language course','Türkçe kursu','دورهٔ زبان ترکی']}};
+const C={ir:['Iran','İran','ایران'],az:['Azerbaijan','Azerbaycan','آذربایجان'],eg:['Egypt','Mısır','مصر'],kz:['Kazakhstan','Kazakistan','قزاقستان'],ma:['Morocco','Fas','مراکش'],pk:['Pakistan','Pakistan','پاکستان'],other:['Other','Diğer','دیگر']};
+const Q={
+cost:['Hello, how much does one year cost? Can I pay in parts?','Merhaba, bir yıllık ücret ne kadar? Taksitle ödeyebilir miyim?','سلام، هزینهٔ یک سال چقدر است؟ می‌توانم قسطی پرداخت کنم؟'],
+docs:['Which documents do I need to apply?','Başvuru için hangi belgeler gerekiyor?','برای درخواست پذیرش چه مدارکی لازم است؟'],
+start:['When does the next term start? Am I too late?','Bir sonraki dönem ne zaman başlıyor? Geç mi kaldım?','ترم بعدی کی شروع می‌شود؟ دیر نکرده‌ام؟'],
+dorm:['Is there a dormitory, and what does it cost?','Yurt var mı, ücreti ne kadar?','خوابگاه هست؟ هزینه‌اش چقدر است؟'],
+grant:['Can I get a full scholarship?','Tam burs alabilir miyim?','می‌توانم بورسیهٔ کامل بگیرم؟']};
+const M={
+hi:['Hello {n},','Merhaba {n},','سلام {n}،'],
+cost:['{p}: about {f} a year. You can pay in two parts.','{p} için yıllık ücret yaklaşık {f}. İki taksitle ödeyebilirsiniz.','شهریهٔ {p} حدود {f} در سال است و می‌توانید در دو قسط پرداخت کنید.'],
+fits:['This is within your budget of {b}.','Bu, {b} bütçenize uygun.','این مبلغ در بودجهٔ {b} شما می‌گنجد.'],over:['That is above your budget of {b}. An option within it: {a}, about {g} a year.','Bu, {b} bütçenizin üzerinde. Bütçenize uygun bir seçenek: {a}, yıllık yaklaşık {g}.','این بیشتر از بودجهٔ {b} شماست. گزینهٔ مناسب بودجهٔ شما: {a}، حدود {g} در سال.'],over0:['That is above your budget of {b}. I can explain the options on a short call.','Bu, {b} bütçenizin üzerinde. Seçenekleri kısa bir görüşmede anlatabilirim.','این بیشتر از بودجهٔ {b} شماست. می‌توانم گزینه‌ها را در یک تماس کوتاه توضیح دهم.'],
+docs:['For the application you need: {l}.','Başvuru için gerekenler: {l}.','مدارک لازم برای درخواست: {l}.'],
+start:['The next term starts in autumn. Please send your documents by {d}, so there is time for the application.','Bir sonraki dönem sonbaharda başlıyor. Başvuruya zaman kalması için belgelerinizi {d} tarihine kadar gönderin.','ترم بعدی پاییز شروع می‌شود. برای اینکه وقت کافی باشد، مدارک را تا {d} بفرستید.'],
+dorm:['Yes. A dormitory bed costs about {x} to {y} a month, depending on the room.','Evet. Yurtta bir yatak, odaya göre aylık yaklaşık {x} ile {y} arasında.','بله. هزینهٔ یک تخت خوابگاه بسته به اتاق حدود {x} تا {y} در ماه است.'],
+got:['Thank you, the document arrived.','Teşekkürler, belge ulaştı.','ممنون، مدرک رسید.'],
+follow:['I wanted to ask if you still plan to study {p}.','Hâlâ şu bölümü düşünüyor musunuz: {p}?','خواستم بپرسم هنوز قصد تحصیل در رشتهٔ {p} را دارید؟'],follow2:['This is my last message, so I do not disturb you. You can write any time.','Sizi rahatsız etmemek için bu son mesajım. İstediğiniz zaman yazabilirsiniz.','برای اینکه مزاحم نشوم، این آخرین پیام من است. هر زمان خواستید بنویسید.'],
+warm:['It is a big step, and you do not have to do it alone.','Bu büyük bir adım ve yalnız değilsiniz.','قدم بزرگی است و در این مسیر تنها نیستید.'],
+askDoc:['Could you send this next: {d}?','Sırada şu belge var, gönderebilir misiniz: {d}?','لطفاً این مدرک را بفرستید: {d}'],askCall:['Shall we have a short call this week?','Bu hafta kısa bir görüşme yapalım mı?','این هفته یک تماس کوتاه داشته باشیم؟'],
+sentDoc:['I am sending this document: {d}.','Şu belgeyi gönderiyorum: {d}.','این مدرک را می‌فرستم: {d}.']};
+const x=v=>Array.isArray(v)?v[L]:v,t=(k,o={})=>fill(x(T[k]),o),fill=(s,o)=>s.replace(/\{(\w)\}/g,(_,k)=>o[k]??''),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const num=n=>new Intl.NumberFormat(LOC[L]).format(n),usd=n=>L===2?num(n)+' دلار':'$'+num(n),list=a=>new Intl.ListFormat(LOC[L],{type:'conjunction'}).format(a);
+const T0=new Date();T0.setHours(12,0,0,0);const date=d=>{const q=new Date(T0);q.setDate(q.getDate()+d);return new Intl.DateTimeFormat(LOC[L],{day:'numeric',month:'long'}).format(q)};
+let S,view='today',q='',fStage='',ed=null,sel=null,timer;
+const stu=(id,n,c,p,budget,lvl,late,docs,src,stage,day,o={})=>({id,n,c,p,budget,lvl,late,docs:[...docs].map(Number),src,stage,msgs:[],draft:null,human:false,due:null,fu:0,rep:null,day,...o});
+function reset(){S={day:0,seq:0,sent:0,log:[],posts:[],list:[]};
+ const add=(...a)=>{const s=stu('S'+(101+S.list.length),...a);S.list.push(s);return s},me=(s,d,day)=>s.msgs.push({me:1,d,day}),hear=(s,k,day)=>s.msgs.push({k,day});
+ let s=add(['Sara M.','Sara M.','سارا م.'],'ir','cs',5000,1,0,'11000',0,'new',0,{rep:'doc'});hear(s,'cost',0);prepare(s,'cost');
+ s=add(['Omar H.','Omar H.','عمر ح.'],'eg','den',9000,2,0,'10000',1,'new',0);hear(s,'cost',0);prepare(s,'cost');
+ s=add(['Amina K.','Amina K.','امینه ک.'],'ma','bus',3500,0,0,'00000',2,'new',0);hear(s,'grant',0);prepare(s,'grant');
+ s=add(['Elvin R.','Elvin R.','الوین ر.'],'az','arc',4500,1,0,'11010',3,'talk',-6,{due:0});hear(s,'docs',-4);me(s,{t:'answer',q:'docs',st:0},-3);follow(s);
+ s=add(['Dana T.','Dana T.','دانا ت.'],'kz','cs',4600,2,0,'11110',0,'docs',-9,{due:1,rep:'doc'});hear(s,'docs',-6);me(s,{t:'answer',q:'docs',st:0},-2);
+ s=add(['Bilal A.','Bilal A.','بلال ا.'],'pk','bus',3300,2,0,'11111',1,'docs',-14,{due:4});hear(s,'start',-10);me(s,{t:'answer',q:'start',st:0},-9);s.msgs.push({k:'doc',i:4,day:-1});
+ s=add(['Leyla S.','Leyla S.','لیلا س.'],'ir','tur',1200,0,1,'10010',0,'talk',-5,{due:2});hear(s,'dorm',-2);me(s,{t:'answer',q:'dorm',st:2},-1);
+ s=add(['Nadia B.','Nadia B.','نادیا ب.'],'ma','arc',4000,1,0,'11111',3,'applied',-30);hear(s,'cost',-28);me(s,{t:'answer',q:'cost',st:0},-28);
+ s=add(['Timur Z.','Timur Z.','تیمور ز.'],'kz','cs',5200,2,0,'11111',2,'done',-55);hear(s,'start',-50);me(s,{t:'answer',q:'start',st:0},-50);
+ const po=(c,k,h,b,day,w='wait')=>S.posts.push({id:S.posts.length,c,k,h,b,day,w});
+ po('#23398a','#fff',['5 documents for your application','Başvuru için 5 belge','۵ مدرک برای درخواست پذیرش'],['Passport, diploma, transcript, photo and language certificate. Save this list.','Pasaport, diploma, transkript, fotoğraf ve dil belgesi. Bu listeyi kaydedin.','گذرنامه، دیپلم، ریز نمرات، عکس و مدرک زبان. این فهرست را ذخیره کنید.'],1);
+ po('#ffc23d','#2b1e00',['No Turkish yet? Start here.','Henüz Türkçe bilmiyor musunuz? Buradan başlayın.','هنوز ترکی بلد نیستید؟ از اینجا شروع کنید.'],['A language course before your degree makes the first year easier. Ask us about the levels.','Bölümden önce bir dil kursu ilk yılı kolaylaştırır. Seviyeleri bize sorun.','دورهٔ زبان پیش از شروع رشته، سال اول را آسان‌تر می‌کند. دربارهٔ سطح‌ها از ما بپرسید.'],3);
+ po('#d8efe3','#143d29',['What does a dormitory cost?','Yurt ücreti ne kadar?','هزینهٔ خوابگاه چقدر است؟'],['It depends on the room. Write to us, and we will explain the options.','Odaya göre değişir. Bize yazın, seçenekleri anlatalım.','به اتاق بستگی دارد. به ما پیام بدهید تا گزینه‌ها را توضیح دهیم.'],2,'ok')}
+const log=(k,o)=>S.log.unshift({k,...o,day:S.day});
+function prepare(s,k){s.fu=0;s.due=null;if(k==='grant'){s.human=true;s.draft=null;log('lHum',{s:s.id})}else{s.human=false;s.draft={t:'answer',q:k,st:0};log('lIn',{s:s.id})}}
+function follow(s){s.draft={t:'follow',n:s.fu+1,st:0};s.due=null;log('lFol',{s:s.id})}
+const get=id=>S.list.find(s=>s.id===id),open=s=>!['done','lost'].includes(s.stage),missing=s=>DOC.filter((_,i)=>!s.docs[i]),quiet=s=>s.stage!=='applied'&&open(s)&&!s.draft&&!s.human&&s.fu>=2&&s.due!=null&&s.due<=S.day,ready=s=>['talk','docs'].includes(s.stage)&&!missing(s).length;
+function text(s,d){if(d.text!=null)return d.text;const p=P[s.p],o={p:x(p.n),f:usd(p.f),b:usd(s.budget),n:x(s.n).replace(/ \S{1,2}\.$/,'')},out=[];
+ if(d.t==='follow')out.push(fill(x(M.follow),o),...(d.n>1?[x(M.follow2)]:[]));
+ else if(d.q==='cost'){out.push(fill(x(M.cost),o));const alt=Object.values(P).filter(a=>a.f<=s.budget&&a!==p).sort((a,b)=>b.f-a.f)[0];out.push(p.f<=s.budget?fill(x(M.fits),o):alt?fill(x(M.over),{...o,a:x(alt.n),g:usd(alt.f)}):fill(x(M.over0),o))}
+ else if(d.q==='docs')out.push(fill(x(M.docs),{l:list(DOC.map(x))}));else if(d.q==='start')out.push(fill(x(M.start),{d:date((d.day??S.day)+45)}));else if(d.q==='dorm')out.push(fill(x(M.dorm),{x:usd(180),y:usd(260)}));else if(d.q==='doc')out.push(x(M.got));
+ if(d.st===2)out.push(x(M.warm));const m=d.miss?d.miss.map(i=>DOC[i]):missing(s);if(!(d.t==='follow'&&d.n>1))out.push(m.length&&d.t!=='follow'?fill(x(M.askDoc),{d:x(m[0])}):x(M.askCall));
+ return(d.st===1?'':fill(x(M.hi),o)+'\n\n')+(d.st===1?out.slice(0,1).concat(out.length>1?out.slice(-1):[]).join(' '):out.join('\n\n'))+(d.st===1?'':'\n\n'+t('brand'))}
+const heard=m=>m.text??(m.k==='doc'?fill(x(M.sentDoc),{d:x(DOC[m.i])}):x(Q[m.k]));
+function score(s){const a=P[s.p].f<=s.budget,b=!s.late,c=s.lvl>0;return{n:(a?45:10)+(b?20:5)+(c?20:5)+s.docs.reduce((u,v)=>u+v,0)*3,why:[t(a?'y1':'n1'),t(b?'y2':'n2'),t(c?'y3':'n3')]}}
+function step(s){if(s.stage==='lost'||s.stage==='done')return t('nDone');if(s.human)return t('nHuman');if(s.draft)return t('nAnswer');if(s.stage==='applied')return t('nWait');if(ready(s))return t('nApply');if(quiet(s))return t('nQuiet');if(s.due!=null)return t('nFollow',{d:date(Math.max(s.due,S.day+1))});return t('nDocs',{d:missing(s).map(x).join(L===2?'، ':', ')})}
+function todo(){const o=[];for(const s of S.list)if(open(s)){if(s.human)o.push([0,'rHuman',s]);else if(s.draft)o.push([s.draft.t==='follow'?3:1,s.draft.t==='follow'?'rFollow':'rAnswer',s]);else if(ready(s))o.push([2,'rReady',s]);else if(quiet(s))o.push([4,'rQuiet',s])}for(const p of S.posts)if(p.w==='wait')o.push([5,'rPost',p]);return o.sort((a,b)=>a[0]-b[0])}
+const waits=()=>S.list.filter(s=>open(s)&&(s.draft||s.human)),toast=m=>{$('toast').textContent=m;clearTimeout(timer);timer=setTimeout(()=>$('toast').textContent='',4500)};
+const btn=(a,l,c='',d='')=>`<button class="btn ${c}" data-a="${a}" ${d}>${esc(l)}</button>`,tag=s=>`<span class="tag ${s==='done'?'ok':s==='new'?'sun':s==='lost'?'off':''}">${t(s)}</span>`;
+function message(s){const d=s.draft,last=[...s.msgs].reverse().find(m=>!m.me);
+ return`<article class="item" id="m-${s.id}"><div class="head"><h2><button class="link" data-a="open:${s.id}">${esc(x(s.n))}</button></h2><span class="tag ${s.human?'sun':''}">${s.human?t('rHuman'):t(d.t==='follow'?'kFollow':'kAnswer')}</span><span class="small">${esc(x(P[s.p].n))} · ${x(SRC[s.src])}</span></div>${last?`<div class="say" dir="auto">${esc(heard(last))}</div>`:''}${reply(s)}</article>`}
+function reply(s){const d=s.draft;if(s.human)return`<p class="why">${t('whyHuman')}</p><label style="margin-top:14px">${t('yours')}<textarea id="own-${s.id}" dir="auto"></textarea></label><div class="acts" style="margin-top:0">${btn('own:'+s.id,t('sendMine'),'main')}</div>`;
+ if(!d)return'';if(ed===s.id)return`<textarea id="ed-${s.id}" dir="auto" aria-label="${t('edit')}">${esc(text(s,d))}</textarea><div class="acts">${btn('save:'+s.id,t('save'),'main')}${btn('uned:',t('cancel'))}</div>`;
+ return`<div class="say me wait" dir="auto"><small>${t('drafted')}</small>${esc(text(s,d))}</div><p class="why">${t(d.t==='follow'?'whyFollow':'whyFacts')}</p><div class="acts">${btn('send:'+s.id,t('send'),'main')}${btn('edit:'+s.id,t('edit'))}${d.text==null&&d.st!==1?btn('style:'+s.id+':1',t('shorter')):''}${d.text==null&&d.st!==2?btn('style:'+s.id+':2',t('warmer')):''}${btn('drop:'+s.id,t('reject'),'no')}</div>`}
+const V={
+today(){const w=todo(),n=k=>S.list.filter(s=>s.stage===k).length;return`<h1>${t('hToday')}</h1><p class="sub">${t('sToday')}</p><div class="stages">${['new','talk','docs','applied','done'].map(k=>`<button data-a="stage:${k}"><b>${num(n(k))}</b>${t(k)}</button>`).join('')}</div>
+ <div class="two"><section>${w.length?w.map(([,k,o])=>`<div class="row"><div><h3>${esc(k==='rPost'?x(o.h):x(o.n))}</h3><p class="small">${t(k)}${k==='rPost'?'':' · '+esc(x(P[o.p].n))}</p></div>${k==='rPost'?btn('go:posts',t('review')):k==='rReady'||k==='rQuiet'?btn('open:'+o.id,t('open')):btn('see:'+o.id,t(k==='rHuman'?'write':'review'),k==='rHuman'?'':'main')}</div>`).join(''):`<p>${t('nothing')}</p>`}</section>
+ <section><h2>${t('happened')}</h2>${S.log.slice(0,8).map(l=>`<div class="row"><div><p>${esc(t(l.k,{n:l.s?x(get(l.s).n):x(S.posts[l.p]?.h),d:l.i!=null?x(DOC[l.i]):''}))}</p><p class="small">${date(l.day)}</p></div></div>`).join('')}</section></div>`},
+approve(){const w=waits();return`<h1>${t('approve')}</h1><p class="sub">${t('sApprove')}</p><div style="max-width:780px">${w.length?w.map(message).join(''):`<p>${t('nothing')}</p>`}</div>`},
+students(){return`<h1>${t('students')}</h1><p class="sub">${t('sStudents')}</p><div class="tools"><input id="q" type="search" value="${esc(q)}" placeholder="${t('find')}" aria-label="${t('find')}"><select id="fs" aria-label="${t('stage')}"><option value="">${t('all')}</option>${['new','talk','docs','applied','done','lost'].map(k=>`<option value="${k}" ${k===fStage?'selected':''}>${t(k)}</option>`).join('')}</select></div><div id="rows">${rows()}</div>`},
+posts(){return`<h1>${t('posts')}</h1><p class="sub">${t('sPosts')}</p><div class="posts">${S.posts.map(p=>`<article><div class="pic" style="--c:${p.c};--k:${p.k}"><span>${x(p.h)}</span><small>${t('brand')}</small></div><span class="tag ${{wait:'sun',ok:'',out:'ok',no:'off'}[p.w]}">${t({wait:'pWait',ok:'pOk',out:'pOut',no:'pNo'}[p.w],{d:date(Math.max(p.day,S.day+1))})}</span><p style="margin-top:8px">${x(p.b)}</p><div class="acts">${p.w==='wait'?btn('post:'+p.id+':ok',t('send'),'main')+btn('post:'+p.id+':no',t('skip'),'no'):p.w==='ok'||p.w==='no'?btn('post:'+p.id+':wait',t('back')):''}</div></article>`).join('')}</div>`},
+results(){const A=S.list,ans=s=>s.msgs.some(m=>m.me),r=[['r1',A.length],['r2',A.filter(ans).length],['r3',A.filter(s=>s.docs.some(Boolean)&&ans(s)).length],['r4',A.filter(s=>['applied','done'].includes(s.stage)).length],['r5',A.filter(s=>s.stage==='done').length]],bar=(l,n,m,c='')=>`<span>${l}</span><div class="meter ${c}"><i style="width:${m?100*n/m:0}%"></i></div><b>${num(n)}</b>`,c=SRC.map((_,i)=>A.filter(s=>s.src===i).length);
+ return`<h1>${t('results')}</h1><p class="sub">${t('sResults')}</p><div class="two"><section><h2>${t('funnel')}</h2><div class="bars">${r.map(([k,n])=>bar(t(k),n,A.length)).join('')}</div></section><section><h2>${t('srcT')}</h2><div class="bars">${SRC.map((v,i)=>bar(x(v),c[i],Math.max(...c),'sun')).join('')}</div></section></div><div class="row"><div>${t('waitT')}</div><b>${num(A.filter(s=>s.stage==='new').length)}</b></div><div class="row"><div>${t('sentT')}</div><b>${num(S.sent)}</b></div>`}};
+function rows(){const k=v=>String(v).toLocaleLowerCase(LOC[L]),r=S.list.filter(s=>(!fStage||s.stage===fStage)&&k([x(s.n),x(C[s.c]),x(P[s.p].n)].join(' ')).includes(k(q.trim()))).sort((a,b)=>score(b).n-score(a).n);
+ return r.length?`<table><thead><tr>${['name','prog','stage','fit','nextStep'].map(h=>`<th scope="col">${t(h)}</th>`).join('')}</tr></thead><tbody>${r.map(s=>`<tr><td><button class="link" data-a="open:${s.id}">${esc(x(s.n))}</button><div class="small">${x(C[s.c])}</div></td><td>${x(P[s.p].n)}</td><td>${tag(s.stage)}</td><td>${num(score(s).n)}</td><td class="x">${esc(step(s))}</td></tr>`).join('')}</tbody></table>`:`<p>${t('none')}</p>`}
+function detail(s){const c=score(s),r=(k,v)=>`<dt>${t(k)}</dt><dd>${esc(v)}</dd>`,can=['talk','docs'].includes(s.stage);
+ return`${btn('shut:',t('close'),'close')}<h1 id="dt">${esc(x(s.n))}</h1><p>${tag(s.stage)} <span class="small">${esc(step(s))}</span></p><dl>${r('prog',x(P[s.p].n))}${r('fee',usd(P[s.p].f))}${r('budget',usd(s.budget))}${r('from',x(C[s.c]))}${r('level',x(T.lv)[s.lvl])}${r('start',x(T.when)[s.late])}${r('source',x(SRC[s.src]))}</dl>
+ <div class="meter" role="img" aria-label="${t('fit')} ${num(c.n)}"><i style="width:${c.n}%"></i></div><p class="why" style="margin-top:6px"><b>${t('fit')}: ${num(c.n)}</b> · ${t('why')}: ${c.why.join(L===2?'، ':', ')}</p>
+ <div class="block"><h2>${t('docT')}</h2>${DOC.map((d,i)=>`<label class="chk"><input type="checkbox" id="d${i}" data-doc="${s.id}:${i}" ${s.docs[i]?'checked':''} ${can?'':'disabled'}>${x(d)}</label>`).join('')}</div>
+ <div class="block"><h2>${t('talkT')}</h2>${s.msgs.map(m=>`<div class="say ${m.me?'me':''}" dir="auto"><small>${date(m.day)}</small>${esc(m.me?text(s,m.d):heard(m))}</div>`).join('')}${open(s)?reply(s):''}</div>
+ ${open(s)?`<div class="block">${can&&missing(s).length?`<p class="small">${t('applyNo')}</p>`:''}<div class="acts">${can?btn('apply:'+s.id,t('apply'),missing(s).length?'':'main',missing(s).length?'disabled':''):''}${s.stage==='applied'?btn('offer:'+s.id,t('offer'),'main'):''}${btn('stop:'+s.id,t('stop'),'no')}${btn('end:'+s.id,t('shut'))}</div></div>`:''}`}
+function form(){const op=(o,f)=>o.map((v,i)=>`<option value="${f?v[0]:i}">${esc(f?x(v[1]):v)}</option>`).join('');
+ return`${btn('shut:',t('close'),'close')}<h1 id="dt">${t('aT')}</h1><p class="sub">${t('aS')}</p><form id="f" novalidate><div class="pair"><label>${t('name')}<input id="fn" maxlength="40" autocomplete="off"></label><label>${t('from')}<select id="fc">${op(Object.entries(C),1)}</select></label><label>${t('prog')}<select id="fp">${op(Object.entries(P).map(([k,v])=>[k,v.n]),1)}</select></label><label>${t('budget')} ($)<input id="fb" inputmode="numeric" value="${num(4000)}"></label><label>${t('level')}<select id="fl">${op(x(T.lv))}</select></label><label>${t('start')}<select id="fw">${op(x(T.when))}</select></label></div><label>${t('quest')}<select id="fq">${op(Object.entries(Q),1)}</select></label><p id="fe" role="alert" style="color:var(--bad)"></p><div class="acts"><button class="btn main">${t('go')}</button></div></form>`}
+function draw(){document.documentElement.lang=LANG[L];document.documentElement.dir=L===2?'rtl':'ltr';document.title=t('title');$('note').innerHTML=`${t('note')} <a href="https://www.kianirad.website/${['','tr/','fa/'][L]}" target="_blank" rel="noopener">${t('by')}</a>`;document.querySelectorAll('.langs button').forEach((b,i)=>b.setAttribute('aria-pressed',i===L));
+ $('bar').innerHTML=`<div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M14 3v18H3z" fill="#fff"/><path d="M16 8v13h9z" fill="#ffc23d"/><path d="M3 23h24l-4 5H7z" fill="#93a3e0"/></svg>${t('brand')}</div><button class="top" data-a="day:">${t('next')}</button><button class="top sun" data-a="ask:">${t('ask')}</button>`;
+ const n={approve:waits().length,posts:S.posts.filter(p=>p.w==='wait').length};$('nav').innerHTML=Object.keys(V).map(v=>`<button data-a="go:${v}" ${v===view?'aria-current="page"':''}>${t(v)}${n[v]?`<i>${num(n[v])}</i>`:''}</button>`).join('');
+ $('main').innerHTML=V[view]();if($('dlg').open){if(sel==='form'){if(!$('f'))$('dlg').innerHTML=form()}else $('dlg').innerHTML=detail(get(sel))}}
+function show(id){sel=id;ed=null;$('dlg').innerHTML=id==='form'?form():detail(get(id));$('dlg').setAttribute('aria-labelledby','dt');if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+function sent(s,d){const miss=DOC.map((_,i)=>i).filter(i=>!s.docs[i]);s.msgs.push({me:1,d:{...d,miss,day:S.day},day:S.day});if(d.t==='follow')s.fu=d.n;s.draft=null;s.human=false;ed=null;if(s.stage==='new')s.stage='talk';if(s.stage!=='applied')s.due=S.day+3;S.sent++;log('lSent',{s:s.id});toast(t('tSent'))}
+const A={
+lang(i){L=+i;ed=null;const u=new URL(location);u.searchParams.set('lang',LANG[L]);try{history.replaceState(null,'',u)}catch{}if(sel==='form'&&$('dlg').open)$('dlg').innerHTML='';draw()},
+go(v){view=v;ed=null;draw();scrollTo(0,0)},stage(k){fStage=k;q='';A.go('students')},open(id){show(id)},shut(){$('dlg').close()},ask(){show('form')},
+see(id){view='approve';draw();const e=$('m-'+id);e.scrollIntoView({block:'start'});e.querySelector('.btn').focus({preventScroll:true})},
+send(id){const s=get(id);if(!s.draft||!open(s))return;sent(s,s.draft);draw()},
+own(id){const s=get(id),b=document.querySelector(($('dlg').open?'#dlg ':'#main ')+'#own-'+id),v=b?.value.trim();if(!s.human)return;if(!v)return b.focus();sent(s,{t:'answer',text:v,st:0});draw()},
+edit(id){ed=id;draw();const b=document.querySelector(($('dlg').open?'#dlg ':'#main ')+'#ed-'+id);b.focus()},uned(){ed=null;draw()},
+save(id){const b=document.querySelector(($('dlg').open?'#dlg ':'#main ')+'#ed-'+id),v=b.value.trim();if(!v)return b.focus();const s=get(id);if(s.draft&&v!==text(s,s.draft))s.draft.text=v;ed=null;draw()},
+style(id,n){const s=get(id);if(s.draft)s.draft.st=+n;draw()},
+drop(id){const s=get(id);if(!s.draft)return;s.draft=null;if(s.stage==='new')s.stage='talk';s.due=S.day+3;toast(t('tNo'));draw()},
+apply(id){const s=get(id);if(!['talk','docs'].includes(s.stage)||missing(s).length)return;s.stage='applied';s.due=null;s.draft=null;s.human=false;draw()},
+offer(id){const s=get(id);if(s.stage==='applied')s.stage='done';draw()},stop(id){const s=get(id);s.stage='lost';s.draft=null;s.human=false;s.due=null;s.rep=null;draw()},end(id){A.stop(id)},
+post(i,w){const p=S.posts[i];if(p.w!=='out')p.w=w;draw()},
+day(){S.day++;const was=todo().length;let n=0;for(const p of S.posts)if(p.w==='ok'&&p.day<=S.day){p.w='out';log('lPost',{p:p.id})}
+ for(const s of S.list){if(!open(s)||s.stage==='applied'||s.draft||s.human)continue;const mine=s.msgs.at(-1)?.me;if(mine&&s.rep==='doc'&&missing(s).length){const i=s.docs.indexOf(0);s.docs[i]=1;s.rep=null;s.stage='docs';s.msgs.push({k:'doc',i,day:S.day});log('lDoc',{s:s.id,i});if(missing(s).length){s.fu=0;s.due=null;s.draft={t:'answer',q:'doc',st:0}}n++}
+  else if(ready(s))continue;else if(s.due!=null&&s.due<=S.day){if(s.fu<2){follow(s);n++}else if(s.due===S.day)n++}}
+ const come=[[['Yusuf D.','Yusuf D.','یوسف د.'],'eg','bus',3600,1,0,'10000',0,'docs'],[['Mina F.','Mina F.','مینا ف.'],'ir','arc',3200,2,0,'11000',1,'start'],[['Aigerim N.','Aigerim N.','آیگریم ن.'],'kz','tur',1000,0,1,'10000',2,'cost']][S.seq];
+ if(come&&S.day%2){S.seq++;const k=come.pop(),s=stu('S'+(101+S.list.length),...come,'new',S.day);s.msgs.push({k,day:S.day});S.list.push(s);prepare(s,k);n++}
+ view='today';draw();scrollTo(0,0);toast(t('tDay',{d:date(S.day),n:num(n)}))}};
+const digits=v=>+String(v).replace(/[۰-۹]/g,c=>c.charCodeAt()-1776).replace(/[٠-٩]/g,c=>c.charCodeAt()-1632).replace(/[^\d]/g,'');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const[a,...r]=b.dataset.a.split(':');A[a](...r)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;$('rows').innerHTML=rows()}});
+document.addEventListener('change',e=>{const d=e.target.dataset?.doc;if(e.target.id==='fs'){fStage=e.target.value;$('rows').innerHTML=rows()}else if(d){const[id,i]=d.split(':'),s=get(id);s.docs[i]=+e.target.checked;if(s.stage==='talk'&&s.docs[i])s.stage='docs';const y=$('dlg').scrollTop;draw();$('dlg').scrollTop=y;$('d'+i).focus({preventScroll:true})}});
+document.addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.trim(),b=digits($('fb').value);if(!n||!b||b>1e6){$('fe').textContent=t('need');return(n?$('fb'):$('fn')).focus()}
+ const s=stu('S'+(101+S.list.length),n,$('fc').value,$('fp').value,b,+$('fl').value,+$('fw').value,'00000',3,'new',S.day),k=$('fq').value;s.msgs.push({k,day:S.day});S.list.push(s);prepare(s,k);$('dlg').close();A.see(s.id);toast(t('tNew'))});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});$('dlg').addEventListener('close',()=>{if($('dlg').open)return;sel=null;ed=null;$('dlg').innerHTML='';draw()});
+reset();draw();window.demo={A,get S(){return S},T,M,Q,todo,text,get,get L(){return L}}
+}
+</script>
+</body>
+</html>

@@ -772,7 +772,7 @@ class PageRewriter(HTMLParser):
                 v = get_attr(new, a)
                 if v and (v.startswith("assets/") or v.startswith("images/")):
                     new = set_attr(new, a, "../" + v)
-                elif v == "/repair-demo/":  # the demo opens in the page's language
+                elif v in ("/repair-demo/", "/agency-demo/"):  # a demo opens in the page's language
                     new = set_attr(new, a, v + "?lang=" + self.lang)
 
         if new != raw:
