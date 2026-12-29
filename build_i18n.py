@@ -83,6 +83,7 @@ PAGES = [
     "projects.html",
     "autopub.html",
     "support-bot.html",
+    "office-package.html",
     "consultancy.html",
     "about.html",
     "contact.html",
@@ -115,6 +116,16 @@ META = {
             "description": "طراحی و توسعه‌ی بک‌اند پایتون، ربات تلگرام و اتوماسیون هوش مصنوعی برای کسب‌وکارها؛ بیش از ۱۴ سیستم فعال، به فارسی، ترکی و انگلیسی.",
             "og_title": "هادی کیانی‌راد — بک‌اند، ربات تلگرام و اتوماسیون | استانبول",
             "og_description": "بک‌اند، ربات تلگرام و اتوماسیون برای کسب‌وکارهایی که می‌خواهند سیستم‌هایشان شبانه‌روز کار کند.",
+        },
+    },
+    "office-package.html": {
+        "tr": {
+            "title": "Öğrenci danışmanlıkları için ofis paketi | Hadi Kianirad",
+            "description": "Küçük öğrenci danışmanlık ajansları için ofis: tek listede talepler, onayınızı bekleyen yanıtlar, takipler ve eksik belgeler. Fiyat ve adımlar.",
+        },
+        "fa": {
+            "title": "بسته‌ی دفتر برای مؤسسه‌های پذیرش دانشجو | هادی کیانی‌راد",
+            "description": "دفتری برای مؤسسه‌های کوچک پذیرش دانشجو: درخواست‌ها در یک فهرست، پاسخ‌های آماده‌ی تأیید، پیگیری‌ها و مدارک ناقص. قیمت و مراحل.",
         },
     },
     "support-bot.html": {

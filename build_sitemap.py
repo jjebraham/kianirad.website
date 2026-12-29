@@ -9,8 +9,8 @@ from xml.sax.saxutils import escape
 ROOT = Path(__file__).resolve().parent
 BASE = "https://www.kianirad.website"
 CORE = ["index.html", "projects.html", "consultancy.html", "about.html", "contact.html"]
-EXTRA = ["autopub.html", "support-bot.html", "privacy.html", "status.html"]
-TRANSLATED_EXTRA = ["autopub.html", "support-bot.html", "privacy.html"]
+EXTRA = ["autopub.html", "support-bot.html", "office-package.html", "privacy.html", "status.html"]
+TRANSLATED_EXTRA = ["autopub.html", "support-bot.html", "office-package.html", "privacy.html"]
 
 
 def url_for(path: Path) -> str:
