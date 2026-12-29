@@ -224,6 +224,9 @@ const taken=(t,d,s,not)=>S.jobs.some(j=>j.visits.some(v=>v!==not&&v.tech===t&&v.
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](b.dataset.id);else if(e.target===$('#dlg'))$('#dlg').close()});
 document.addEventListener('input',e=>{if(e.target.id==='find'||e.target.id==='filter'){find=$('#find').value;filter=$('#filter').value;const p=$('#find').selectionStart,id=e.target.id;draw();$('#'+id).focus();if(id==='find')$('#find').setSelectionRange(p,p)}});
 setLang(lang);draw();
+
+// pass ?from= on to our own pages; nothing is stored
+document.addEventListener("click",function(e){var f=new URLSearchParams(location.search).get("from"),a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^[a-z0-9][a-z0-9-]{0,29}$/.test(f||""))return;var u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&/^(www\.|autopub\.)?kianirad\.website$/.test(u.hostname)&&!u.searchParams.has("from")&&!(u.pathname===location.pathname&&u.hash)){u.searchParams.set("from",f);a.href=u.href}},true);
 </script>
 </body>
 </html>

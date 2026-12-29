@@ -270,6 +270,10 @@ var KR = (function () {
     });
   }
 
+  // A visitor from a post's short link arrives with ?from=li3. Links to our own pages pass it on, so the contact form can say it.
+  // Nothing is stored in the browser.
+  document.addEventListener("click",function(e){var f=new URLSearchParams(location.search).get("from"),a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^[a-z0-9][a-z0-9-]{0,29}$/.test(f||""))return;var u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&/^(www\.|autopub\.)?kianirad\.website$/.test(u.hostname)&&!u.searchParams.has("from")&&!(u.pathname===location.pathname&&u.hash)){u.searchParams.set("from",f);a.href=u.href}},true);
+
   function init() {
     document.querySelectorAll(".lang [data-lang]").forEach(function (b) {
       b.addEventListener("click", function (event) {

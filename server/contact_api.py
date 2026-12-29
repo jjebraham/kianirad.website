@@ -8,7 +8,13 @@ from __future__ import annotations
 
 import asyncio
 import os
+import re
+import sqlite3
 import time
+from contextlib import closing
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 from collections import defaultdict, deque
 from typing import Deque
 
@@ -22,6 +28,10 @@ BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 RATE_LIMIT = int(os.environ.get("CONTACT_RATE_LIMIT", "5"))
 RATE_WINDOW_SECONDS = int(os.environ.get("CONTACT_RATE_WINDOW_SECONDS", "600"))
+# The owner's private office reads new enquiries from here. Copies are removed after KEEP_DAYS,
+# as the privacy page promises.
+DB = Path(os.environ.get("CONTACT_DB", str(Path.home() / ".local/state/kianirad-contact/enquiries.db")))
+KEEP_DAYS = 30
 
 ALLOWED_ORIGINS = [
     "https://www.kianirad.website",
@@ -111,6 +121,56 @@ def telegram_texts(data: ContactSubmission) -> list[str]:
     return [text[i:i + 2000] for i in range(0, len(text), 2000)]
 
 
+def source_of(page: str) -> str | None:
+    """The name of the short link that brought the visitor (?from=li3), or None."""
+    try:
+        found = parse_qs(urlsplit(page).query).get("from", [""])[0]
+    except ValueError:
+        return None
+    return found if re.fullmatch(r"[a-z0-9][a-z0-9-]{0,29}", found) else None
+
+
+def open_db() -> sqlite3.Connection:
+    DB.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    DB.touch(mode=0o600)
+    con = sqlite3.connect(DB, timeout=10)
+    # AUTOINCREMENT: a number is never used twice, also after old rows are removed
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS enquiries(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,"
+        " name TEXT NOT NULL, contact TEXT NOT NULL, need TEXT NOT NULL, message TEXT NOT NULL, lang TEXT NOT NULL, source TEXT)"
+    )
+    return con
+
+
+def clean_up() -> None:
+    limit = (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).isoformat(timespec="seconds")
+    with closing(open_db()) as con, con:
+        con.execute("DELETE FROM enquiries WHERE created<?", (limit,))
+
+
+def keep(data: ContactSubmission) -> None:
+    with closing(open_db()) as con, con:
+        con.execute(
+            "INSERT INTO enquiries(created,name,contact,need,message,lang,source) VALUES(?,?,?,?,?,?,?)",
+            (datetime.now(timezone.utc).isoformat(timespec="seconds"), data.name, data.contact, data.need,
+             data.message, data.lang, source_of(data.page)),
+        )
+
+
+async def daily_clean_up() -> None:
+    while True:
+        try:
+            await asyncio.to_thread(clean_up)
+        except (sqlite3.Error, OSError) as exc:
+            print("clean-up failed:", type(exc).__name__, flush=True)
+        await asyncio.sleep(86400)
+
+
+@app.on_event("startup")
+async def start_clean_up() -> None:
+    app.state.clean_up = asyncio.create_task(daily_clean_up())
+
+
 @app.get("/health")
 async def health() -> dict[str, bool]:
     return {"ok": True}
@@ -144,5 +204,11 @@ async def submit_contact(data: ContactSubmission, request: Request) -> dict[str,
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="Message delivery failed",
         ) from exc
+
+    # The owner has the message already, so a failure here must not make the visitor send it again.
+    try:
+        await asyncio.to_thread(keep, data)
+    except (sqlite3.Error, OSError, UnicodeError) as exc:
+        print("not saved:", type(exc).__name__, flush=True)
 
     return {"ok": True}

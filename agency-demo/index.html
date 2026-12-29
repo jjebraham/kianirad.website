@@ -220,6 +220,9 @@ document.addEventListener('submit',e=>{e.preventDefault();const n=$('fn').value.
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});$('dlg').addEventListener('close',()=>{if($('dlg').open)return;sel=null;ed=null;$('dlg').innerHTML='';draw()});
 reset();draw();window.demo={A,get S(){return S},T,M,Q,todo,text,get,get L(){return L}}
 }
+
+// pass ?from= on to our own pages; nothing is stored
+document.addEventListener("click",function(e){var f=new URLSearchParams(location.search).get("from"),a=e.target.closest&&e.target.closest("a[href]");if(!a||!/^[a-z0-9][a-z0-9-]{0,29}$/.test(f||""))return;var u=new URL(a.href,location.href);if(/^https?:$/.test(u.protocol)&&/^(www\.|autopub\.)?kianirad\.website$/.test(u.hostname)&&!u.searchParams.has("from")&&!(u.pathname===location.pathname&&u.hash)){u.searchParams.set("from",f);a.href=u.href}},true);
 </script>
 </body>
 </html>
