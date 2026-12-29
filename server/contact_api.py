@@ -32,6 +32,7 @@ RATE_WINDOW_SECONDS = int(os.environ.get("CONTACT_RATE_WINDOW_SECONDS", "600"))
 # as the privacy page promises.
 DB = Path(os.environ.get("CONTACT_DB", str(Path.home() / ".local/state/kianirad-contact/enquiries.db")))
 KEEP_DAYS = 30
+RETRY_SECONDS = float(os.environ.get("CONTACT_RETRY_SECONDS", "60"))
 
 ALLOWED_ORIGINS = [
     "https://www.kianirad.website",
@@ -137,24 +138,83 @@ def open_db() -> sqlite3.Connection:
     # AUTOINCREMENT: a number is never used twice, also after old rows are removed
     con.execute(
         "CREATE TABLE IF NOT EXISTS enquiries(id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL,"
-        " name TEXT NOT NULL, contact TEXT NOT NULL, need TEXT NOT NULL, message TEXT NOT NULL, lang TEXT NOT NULL, source TEXT)"
+        " name TEXT NOT NULL, contact TEXT NOT NULL, need TEXT NOT NULL, message TEXT NOT NULL, lang TEXT NOT NULL, source TEXT, page TEXT, alerted INTEGER NOT NULL DEFAULT 1)"
     )
+    have = [r[1] for r in con.execute("PRAGMA table_info(enquiries)")]
+    # alerted: 0 until the owner's Telegram has the message; older rows were sent before they were saved
+    for column in ("page TEXT", "alerted INTEGER NOT NULL DEFAULT 1"):
+        if column.split()[0] not in have:
+            try:
+                con.execute(f"ALTER TABLE enquiries ADD COLUMN {column}")
+            except sqlite3.OperationalError as exc:  # another thread added it first
+                if "duplicate" not in str(exc):
+                    raise
     return con
 
 
 def clean_up() -> None:
     limit = (datetime.now(timezone.utc) - timedelta(days=KEEP_DAYS)).isoformat(timespec="seconds")
     with closing(open_db()) as con, con:
-        con.execute("DELETE FROM enquiries WHERE created<?", (limit,))
+        con.execute("DELETE FROM enquiries WHERE created<? AND alerted=1", (limit,))
 
 
 def keep(data: ContactSubmission) -> None:
+    """Save an enquiry before anything else happens. The same message sent twice within an hour is one enquiry."""
+    now = datetime.now(timezone.utc)
+    with closing(open_db()) as con:
+        con.execute("BEGIN IMMEDIATE")
+        with con:
+            if con.execute(
+                "SELECT 1 FROM enquiries WHERE contact=? AND message=? AND name=? AND created>?",
+                (data.contact, data.message, data.name, (now - timedelta(hours=1)).isoformat(timespec="seconds")),
+            ).fetchone():
+                return
+            con.execute(
+                "INSERT INTO enquiries(created,name,contact,need,message,lang,source,page,alerted) VALUES(?,?,?,?,?,?,?,?,0)",
+                (now.isoformat(timespec="seconds"), data.name, data.contact, data.need, data.message, data.lang,
+                 source_of(data.page), data.page),
+            )
+
+
+def waiting() -> list[tuple[int, ContactSubmission]]:
+    with closing(open_db()) as con:
+        rows = con.execute("SELECT id,name,contact,need,message,lang,page FROM enquiries WHERE alerted=0 ORDER BY id LIMIT 20").fetchall()
+    return [(r[0], ContactSubmission.model_construct(name=r[1], contact=r[2], need=r[3], message=r[4], lang=r[5], page=r[6] or "", website="")) for r in rows]
+
+
+def done(number: int) -> None:
     with closing(open_db()) as con, con:
-        con.execute(
-            "INSERT INTO enquiries(created,name,contact,need,message,lang,source) VALUES(?,?,?,?,?,?,?)",
-            (datetime.now(timezone.utc).isoformat(timespec="seconds"), data.name, data.contact, data.need,
-             data.message, data.lang, source_of(data.page)),
-        )
+        con.execute("UPDATE enquiries SET alerted=1 WHERE id=?", (number,))
+
+
+async def alert(data: ContactSubmission) -> None:
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    async with httpx.AsyncClient(timeout=8.0) as client:
+        for text in telegram_texts(data):
+            payload = {"chat_id": CHAT_ID, "text": text, "link_preview_options": {"is_disabled": True}}
+            response = await client.post(url, json=payload)
+            response.raise_for_status()
+
+
+async def send_alerts(wake: asyncio.Event) -> None:
+    """Pass saved enquiries on to Telegram. One that fails stays and is tried again every minute."""
+    while True:
+        try:
+            if BOT_TOKEN and CHAT_ID:
+                for number, data in await asyncio.to_thread(waiting):
+                    try:
+                        await alert(data)
+                    except httpx.HTTPError as exc:  # one refused message must not hold up the others
+                        print("alert waits:", number, type(exc).__name__, flush=True)  # never the address: it holds the token
+                        continue
+                    await asyncio.to_thread(done, number)
+        except (sqlite3.Error, OSError) as exc:
+            print("alerts:", type(exc).__name__, flush=True)
+        try:
+            await asyncio.wait_for(wake.wait(), RETRY_SECONDS)
+        except asyncio.TimeoutError:
+            pass
+        wake.clear()
 
 
 async def daily_clean_up() -> None:
@@ -169,6 +229,8 @@ async def daily_clean_up() -> None:
 @app.on_event("startup")
 async def start_clean_up() -> None:
     app.state.clean_up = asyncio.create_task(daily_clean_up())
+    app.state.wake = asyncio.Event()
+    app.state.alerts = asyncio.create_task(send_alerts(app.state.wake))
 
 
 @app.get("/health")
@@ -185,30 +247,19 @@ async def submit_contact(data: ContactSubmission, request: Request) -> dict[str,
     ip = client_ip(request)
     await enforce_rate_limit(ip)
 
-    if not BOT_TOKEN or not CHAT_ID:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Contact service is not configured",
-        )
-
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-
-    try:
-        async with httpx.AsyncClient(timeout=8.0) as client:
-            for text in telegram_texts(data):
-                payload = {"chat_id": CHAT_ID, "text": text, "link_preview_options": {"is_disabled": True}}
-                response = await client.post(url, json=payload)
-                response.raise_for_status()
-    except httpx.HTTPError as exc:
-        raise HTTPException(
-            status_code=status.HTTP_502_BAD_GATEWAY,
-            detail="Message delivery failed",
-        ) from exc
-
-    # The owner has the message already, so a failure here must not make the visitor send it again.
+    # Saved first, so an outage of Telegram cannot lose an enquiry or show the visitor an error.
     try:
         await asyncio.to_thread(keep, data)
+        app.state.wake.set()
+        return {"ok": True}
     except (sqlite3.Error, OSError, UnicodeError) as exc:
         print("not saved:", type(exc).__name__, flush=True)
 
+    # The disk did not take it: send it directly, and say so honestly when that fails too.
+    if not BOT_TOKEN or not CHAT_ID:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail="Contact service is not configured")
+    try:
+        await alert(data)
+    except httpx.HTTPError as exc:
+        raise HTTPException(status_code=status.HTTP_502_BAD_GATEWAY, detail="Message delivery failed") from exc
     return {"ok": True}
