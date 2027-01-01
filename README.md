@@ -37,7 +37,7 @@ Shared front-end assets:
 
 Current contact configuration in `assets/site.js`:
 
-- Email: `kianirad2020@gmail.com`
+- Email: `hadi@kianirad.website`
 - Telegram: `@amirkiaaani`
 - GitHub: `jjebraham`
 
