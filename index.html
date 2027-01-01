@@ -126,7 +126,7 @@
      bot console. Deliberately not a button so "Estimate your project" stays
      dominant. .herobot takes over the grid slot ui-v2.css gave .console. -->
 <style>
-@media (min-width:980px){.hero .herobot{grid-column:2;grid-row:1/4;align-self:center;width:100%;}}
+@media (min-width:980px){.hero{grid-template-rows:1fr auto auto 1fr;}.hero>.herolink{grid-row:3;}.hero .heroactions{grid-row:4;}.hero .herobot{grid-column:2;grid-row:1/5;align-self:center;width:100%;}}
 .hero .botreal{margin:14px 0 0;font-size:.85rem;color:var(--muted);max-width:none;}
 .hero .botreal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);}
 .hero .botreal a:hover{color:var(--accent);text-decoration-color:var(--accent);}
@@ -144,7 +144,7 @@
     <section class="hero">
       <h1 class="display" data-i18n="h1">Your business should still be working at 3am.</h1>
       <p data-i18n-html="heroP">I'm Hadi Kianirad, a Python engineer in Istanbul. I build the backends, Telegram bots and AI automations that answer your customers, qualify your leads and move your data while you sleep. <strong>More than fourteen of them are running in production right now.</strong></p>
-      <p><a href="about.html#profiles" data-i18n="publicIdentity">About me, my books and professional profiles</a></p>
+      <p class="herolink"><a href="about.html#profiles" data-i18n="publicIdentity">About me, my books and professional profiles</a></p>
       <div class="heroactions"><a class="btn" href="#scope" data-i18n="ctaScope">Estimate your project</a><a class="btn btn-quiet" href="#proof" data-i18n="ctaProof">See what I've built</a></div>
       <div class="herobot"><div class="console"><header><span class="dot"></span><b>hadi_demo_bot</b><span class="who" data-i18n="botStatus">online — try it</span></header><div class="thread" id="thread" aria-live="polite"><div class="msg bot" data-i18n="demoIntro">Hello. I'm a small demo of the kind of bot I build. What would you want yours to do?</div></div><div class="chips" id="chips"><button type="button" class="chip" data-i18n="d1">Answer customers 24/7</button><button type="button" class="chip" data-i18n="d2">Qualify leads</button><button type="button" class="chip" data-i18n="d3">Take payments</button><button type="button" class="chip" data-i18n="d4">Reach a big list</button></div></div>
       <p class="botreal"><a href="https://t.me/amirkiaaani" target="_blank" rel="noopener" data-i18n="botReal">Message the real one</a></p></div>

@@ -141,7 +141,7 @@
      bot console. Deliberately not a button so "Estimate your project" stays
      dominant. .herobot takes over the grid slot ui-v2.css gave .console. -->
 <style>
-@media (min-width:980px){.hero .herobot{grid-column:2;grid-row:1/4;align-self:center;width:100%;}}
+@media (min-width:980px){.hero{grid-template-rows:1fr auto auto 1fr;}.hero>.herolink{grid-row:3;}.hero .heroactions{grid-row:4;}.hero .herobot{grid-column:2;grid-row:1/5;align-self:center;width:100%;}}
 .hero .botreal{margin:14px 0 0;font-size:.85rem;color:var(--muted);max-width:none;}
 .hero .botreal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);}
 .hero .botreal a:hover{color:var(--accent);text-decoration-color:var(--accent);}
@@ -159,7 +159,7 @@
     <section class="hero">
       <h1 class="display" data-i18n="h1">İşiniz gece üçte de çalışıyor olmalı.</h1>
       <p data-i18n-html="heroP">Ben Hadi Kianirad, İstanbul'da çalışan bir Python mühendisiyim. Siz uyurken müşterilerinize cevap veren, potansiyel müşterilerinizi eleyen ve verinizi taşıyan backend sistemleri, Telegram botları ve yapay zekâ otomasyonları kuruyorum. <strong>Şu anda on dörtten fazlası canlıda çalışıyor.</strong></p>
-      <p><a href="about.html#profiles" data-i18n="publicIdentity">Hakkımda, kitaplarım ve profesyonel profillerim</a></p>
+      <p class="herolink"><a href="about.html#profiles" data-i18n="publicIdentity">Hakkımda, kitaplarım ve profesyonel profillerim</a></p>
       <div class="heroactions"><a class="btn" href="#scope" data-i18n="ctaScope">Projenizi hesaplayın</a><a class="btn btn-quiet" href="#proof" data-i18n="ctaProof">Yaptıklarımı görün</a></div>
       <div class="herobot"><div class="console"><header><span class="dot"></span><b>hadi_demo_bot</b><span class="who" data-i18n="botStatus">çevrimiçi — deneyin</span></header><div class="thread" id="thread" aria-live="polite"><div class="msg bot" data-i18n="demoIntro">Merhaba. Yaptığım botların küçük bir örneğiyim. Sizinki ne yapsın isterdiniz?</div></div><div class="chips" id="chips"><button type="button" class="chip" data-i18n="d1">Müşterilere 7/24 cevap versin</button><button type="button" class="chip" data-i18n="d2">Müşteri adaylarını elesin</button><button type="button" class="chip" data-i18n="d3">Ödeme alsın</button><button type="button" class="chip" data-i18n="d4">Büyük bir listeye ulaşsın</button></div></div>
       <p class="botreal"><a href="https://t.me/amirkiaaani" target="_blank" rel="noopener" data-i18n="botReal">Gerçek bota mesaj gönderin</a></p></div>

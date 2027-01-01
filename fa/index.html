@@ -141,7 +141,7 @@
      bot console. Deliberately not a button so "Estimate your project" stays
      dominant. .herobot takes over the grid slot ui-v2.css gave .console. -->
 <style>
-@media (min-width:980px){.hero .herobot{grid-column:2;grid-row:1/4;align-self:center;width:100%;}}
+@media (min-width:980px){.hero{grid-template-rows:1fr auto auto 1fr;}.hero>.herolink{grid-row:3;}.hero .heroactions{grid-row:4;}.hero .herobot{grid-column:2;grid-row:1/5;align-self:center;width:100%;}}
 .hero .botreal{margin:14px 0 0;font-size:.85rem;color:var(--muted);max-width:none;}
 .hero .botreal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line-strong);}
 .hero .botreal a:hover{color:var(--accent);text-decoration-color:var(--accent);}
@@ -159,7 +159,7 @@
     <section class="hero">
       <h1 class="display" data-i18n="h1">کسب‌وکارتان باید ساعت سه صبح هم کار کند.</h1>
       <p data-i18n-html="heroP">من هادی کیانی‌راد، مهندس پایتون ساکن استانبولم. بک‌اند، ربات تلگرام و اتوماسیون‌هایی می‌سازم که وقتی شما خوابید هم کار می‌کنند: جواب مشتری را می‌دهند، مشتری جدی را از غیرجدی جدا می‌کنند و داده‌ها را بین سیستم‌ها جابه‌جا می‌کنند. <strong>الان بیش از ۱۴ سیستم از این نوع در حال کارند.</strong></p>
-      <p><a href="about.html#profiles" data-i18n="publicIdentity">دربارهٔ من، کتاب‌ها و پروفایل‌های حرفه‌ای‌ام</a></p>
+      <p class="herolink"><a href="about.html#profiles" data-i18n="publicIdentity">دربارهٔ من، کتاب‌ها و پروفایل‌های حرفه‌ای‌ام</a></p>
       <div class="heroactions"><a class="btn" href="#scope" data-i18n="ctaScope">هزینه‌ی پروژه‌تان را ببینید</a><a class="btn btn-quiet" href="#proof" data-i18n="ctaProof">ببینید چه ساخته‌ام</a></div>
       <div class="herobot"><div class="console"><header><span class="dot"></span><b>hadi_demo_bot</b><span class="who" data-i18n="botStatus">آنلاین؛ امتحانش کنید</span></header><div class="thread" id="thread" aria-live="polite"><div class="msg bot" data-i18n="demoIntro">سلام. من یک نمونه‌ی کوچک از ربات‌هایی هستم که می‌سازم. دوست دارید ربات شما چه کار کند؟</div></div><div class="chips" id="chips"><button type="button" class="chip" data-i18n="d1">شبانه‌روز جواب مشتری را بدهد</button><button type="button" class="chip" data-i18n="d2">مشتری جدی را جدا کند</button><button type="button" class="chip" data-i18n="d3">پرداخت بگیرد</button><button type="button" class="chip" data-i18n="d4">به یک فهرست بزرگ پیام بدهد</button></div></div>
       <p class="botreal"><a href="https://t.me/amirkiaaani" target="_blank" rel="noopener" data-i18n="botReal">به ربات اصلی پیام بدهید</a></p></div>
