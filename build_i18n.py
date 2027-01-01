@@ -232,8 +232,8 @@ META = {
 # baked verbatim as the element's static inner HTML.
 # ---------------------------------------------------------------------------
 BAKE_OVERRIDES = {
-    ("privacy.html", "tr", "rights2"): """Gizlilik talebi için <a href="mailto:kianirad2020@gmail.com">kianirad2020@gmail.com</a> adresine yazın ve hangi bilgi veya başvurudan söz ettiğinizi belirtin. Doğru kişiye yanıt verdiğimden emin olmak için yeterli bilgi istemem gerekebilir.""",
-    ("privacy.html", "fa", "rights2"): """برای درخواست مربوط به حریم خصوصی به <a href="mailto:kianirad2020@gmail.com">kianirad2020@gmail.com</a> ایمیل بزنید و توضیح دهید درخواست‌تان مربوط به کدام اطلاعات یا پیام است. ممکن است برای اطمینان از اینکه پاسخ را به شخص درست می‌دهم، اطلاعات بیشتری برای تأیید هویت از شما بخواهم.""",
+    ("privacy.html", "tr", "rights2"): """Gizlilik talebi için <a href="mailto:hadi@kianirad.website">hadi@kianirad.website</a> adresine yazın ve hangi bilgi veya başvurudan söz ettiğinizi belirtin. Doğru kişiye yanıt verdiğimden emin olmak için yeterli bilgi istemem gerekebilir.""",
+    ("privacy.html", "fa", "rights2"): """برای درخواست مربوط به حریم خصوصی به <a href="mailto:hadi@kianirad.website">hadi@kianirad.website</a> ایمیل بزنید و توضیح دهید درخواست‌تان مربوط به کدام اطلاعات یا پیام است. ممکن است برای اطمینان از اینکه پاسخ را به شخص درست می‌دهم، اطلاعات بیشتری برای تأیید هویت از شما بخواهم.""",
 }
 
 # ---------------------------------------------------------------------------

@@ -8,7 +8,7 @@ var KR = (function () {
 
   /* ---------- 1. CONFIG — your details and prices live here ---------- */
   var CONFIG = {
-    email: "kianirad2020@gmail.com",   // <-- your real email
+    email: "hadi@kianirad.website",   // <-- your real email
     telegram: "amirkiaaani",             // <-- your real Telegram username, no @
     github: "jjebraham",
 
